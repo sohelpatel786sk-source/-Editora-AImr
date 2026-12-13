@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, subscription tier, credit balance, and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "displayName": { "type": "string", "description": "Display name shown in studio header and account settings." },
+        "email": { "type": "string", "description": "Google account email address." },
+        "planTier": { "type": "string", "enum": ["free", "pro"], "description": "Active subscription tier." },
+        "creditsRemaining": { "type": "integer", "description": "Remaining generation credits." },
+        "monthlyCreditLimit": { "type": "integer", "description": "Monthly credit allowance for the active tier." },
+        "totalGenerations": { "type": "integer", "description": "Cumulative count of AI generations completed." },
+        "preferredLanguage": { "type": "string", "description": "ISO language code for UI and AI voice defaults." },
+        "cloudBackupEnabled": { "type": "boolean", "description": "Whether project progress syncs to Firestore." },
+        "analyticsEnabled": { "type": "boolean", "description": "User privacy opt-in for anonymous studio diagnostics." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of account creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "planTier",
+        "creditsRemaining",
+        "monthlyCreditLimit",
+        "totalGenerations",
+        "preferredLanguage",
+        "cloudBackupEnabled",
+        "analyticsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "AI-generated video/image or multi-track edited video project metadata and timeline state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Project display title." },
+        "projectType": { "type": "string", "enum": ["text_to_video", "text_to_image", "video_edit", "auto_edit"] },
+        "prompt": { "type": "string", "description": "Prompt or editing instruction used for this project." },
+        "style": { "type": "string", "description": "Visual or editing style preset." },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1", "4:3", "3:4"] },
+        "durationSeconds": { "type": "integer", "description": "Video duration in seconds (0 for images)." },
+        "resolution": { "type": "string", "description": "Target or generated resolution (e.g. 1080p, 4K, 1K)." },
+        "status": { "type": "string", "enum": ["draft", "generating", "ready", "exported", "failed"] },
+        "localMediaPath": { "type": "string", "description": "On-device media file path or content URI." },
+        "thumbnailPath": { "type": "string", "description": "On-device thumbnail image path." },
+        "editorStateJson": { "type": "string", "description": "Serialized timeline tracks, overlays, captions, and filters." },
+        "creditsUsed": { "type": "integer", "description": "Total AI credits spent on this project." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "title",
+        "projectType",
+        "prompt",
+        "style",
+        "aspectRatio",
+        "durationSeconds",
+        "resolution",
+        "status",
+        "localMediaPath",
+        "thumbnailPath",
+        "editorStateJson",
+        "creditsUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Export and download history entry for a rendered MP4 video or PNG image.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "projectId": { "type": "string", "description": "Associated StudioProject ID." },
+        "title": { "type": "string", "description": "Exported file title." },
+        "mediaType": { "type": "string", "enum": ["video", "image"] },
+        "format": { "type": "string", "enum": ["MP4", "PNG"] },
+        "resolution": { "type": "string", "description": "Exported resolution label." },
+        "filePath": { "type": "string", "description": "Exported file path or MediaStore URI string." },
+        "fileSizeBytes": { "type": "integer", "description": "File size in bytes." },
+        "watermarked": { "type": "boolean", "description": "Whether a watermark was applied on export." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of export (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "projectId",
+        "title",
+        "mediaType",
+        "format",
+        "resolution",
+        "filePath",
+        "fileSizeBytes",
+        "watermarked",
+        "createdAt"
+      ]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected social platform account metadata (tokens are stored encrypted locally on device).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "platform": { "type": "string", "enum": ["instagram", "tiktok", "youtube"] },
+        "handle": { "type": "string", "description": "Public handle or channel name." },
+        "displayName": { "type": "string", "description": "Account display name." },
+        "externalAccountId": { "type": "string", "description": "Platform channel/account ID." },
+        "connected": { "type": "boolean", "description": "Whether OAuth connection is active." },
+        "scopes": { "type": "string", "description": "Granted OAuth scopes summary." },
+        "connectedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of connection." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last sync." }
+      },
+      "required": [
+        "userId",
+        "platform",
+        "handle",
+        "displayName",
+        "externalAccountId",
+        "connected",
+        "scopes",
+        "connectedAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduledPost": {
+      "title": "ScheduledPost",
+      "description": "Scheduled social media video publish job with caption, hashtags, target platforms, and execution status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "projectId": { "type": "string", "description": "Optional associated StudioProject ID." },
+        "videoTitle": { "type": "string", "description": "Video title (used for YouTube & queue list)." },
+        "caption": { "type": "string", "description": "Post caption / description text." },
+        "hashtags": { "type": "string", "description": "Space-separated hashtags." },
+        "localMediaPath": { "type": "string", "description": "Local MP4 file path or content URI." },
+        "thumbnailPath": { "type": "string", "description": "Optional local thumbnail path." },
+        "platforms": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["instagram", "tiktok", "youtube"] }
+        },
+        "visibility": { "type": "string", "enum": ["public", "unlisted", "private"] },
+        "scheduledAtEpochMs": { "type": "integer", "description": "Scheduled publish time in epoch milliseconds." },
+        "timezoneId": { "type": "string", "description": "Local timezone ID." },
+        "optimalTimeSlotLabel": { "type": "string", "description": "Label/reason for chosen optimal slot." },
+        "status": { "type": "string", "enum": ["scheduled", "publishing", "published", "partial", "failed", "cancelled"] },
+        "publishResultsJson": { "type": "string", "description": "JSON map of per-platform publish outcome or error." },
+        "workRequestId": { "type": "string", "description": "WorkManager request UUID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of schedule creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "userId",
+        "projectId",
+        "videoTitle",
+        "caption",
+        "hashtags",
+        "localMediaPath",
+        "thumbnailPath",
+        "platforms",
+        "visibility",
+        "scheduledAtEpochMs",
+        "timezoneId",
+        "optimalTimeSlotLabel",
+        "status",
+        "publishResultsJson",
+        "workRequestId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, credit balance, subscription tier, and privacy settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "User's personal AI generations and video editing projects."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User's exported video and image download history."
+    },
+    "/users/{userId}/socialAccounts/{platform}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Connected Instagram, TikTok, and YouTube account metadata."
+    },
+    "/users/{userId}/scheduledPosts/{postId}": {
+      "schema": { "$ref": "#/entities/ScheduledPost" },
+      "description": "User's scheduled social video publishing jobs."
+    }
+  }
+}

@@ -1,0 +1,141 @@
+package com.example.ui.i18n
+
+import com.example.data.model.StudioLanguage
+
+data class LocalizedLabels(
+    val appTitle: String,
+    val navHome: String,
+    val navProjects: String,
+    val navSchedule: String,
+    val navDownloads: String,
+    val navSettings: String,
+    val textToVideoTitle: String,
+    val textToVideoDesc: String,
+    val textToImageTitle: String,
+    val textToImageDesc: String,
+    val videoEditorTitle: String,
+    val videoEditorDesc: String,
+    val autoEditorTitle: String,
+    val autoEditorDesc: String,
+    val recentGenerations: String,
+    val myProjects: String,
+    val downloadHistory: String,
+    val creditsLabel: String,
+    val generateBtn: String,
+    val exportBtn: String
+)
+
+object StudioStrings {
+    fun forLanguage(lang: StudioLanguage): LocalizedLabels = when (lang) {
+        StudioLanguage.HINDI -> LocalizedLabels(
+            appTitle = "AI Studio",
+            navHome = "होम",
+            navProjects = "प्रोजेक्ट्स",
+            navSchedule = "शेड्यूल",
+            navDownloads = "डाउनलोड",
+            navSettings = "सेटिंग्स",
+            textToVideoTitle = "टेक्स्ट से वीडियो",
+            textToVideoDesc = "सीन-बाय-सीन AI वीडियो और वॉइसओवर",
+            textToImageTitle = "टेक्स्ट से इमेज",
+            textToImageDesc = "हाई-रेज़ AI आर्ट और इमेज एडिटिंग",
+            videoEditorTitle = "AI वीडियो एडिटर",
+            videoEditorDesc = "मल्टी-लेयर टाइमलाइन, फ़िल्टर और एक्सपोर्ट",
+            autoEditorTitle = "AI ऑटो एडिटर",
+            autoEditorDesc = "एक निर्देश से पूरा वीडियो एडिट करें",
+            recentGenerations = "हाल की क्रिएशंस",
+            myProjects = "मेरे प्रोजेक्ट्स",
+            downloadHistory = "डाउनलोड हिस्ट्री",
+            creditsLabel = "क्रेडिट्स",
+            generateBtn = "जेनरेट करें",
+            exportBtn = "MP4 एक्सपोर्ट"
+        )
+        StudioLanguage.SPANISH -> LocalizedLabels(
+            appTitle = "AI Studio",
+            navHome = "Inicio",
+            navProjects = "Proyectos",
+            navSchedule = "Programar",
+            navDownloads = "Descargas",
+            navSettings = "Ajustes",
+            textToVideoTitle = "Texto a Video",
+            textToVideoDesc = "Videos por escenas con voz IA y música",
+            textToImageTitle = "Texto a Imagen",
+            textToImageDesc = "Arte IA en alta resolución y edición",
+            videoEditorTitle = "Editor de Video IA",
+            videoEditorDesc = "Línea de tiempo multicapa, filtros y 4K",
+            autoEditorTitle = "Editor Automático IA",
+            autoEditorDesc = "Edita con una sola instrucción",
+            recentGenerations = "Creaciones Recientes",
+            myProjects = "Mis Proyectos",
+            downloadHistory = "Historial de Descargas",
+            creditsLabel = "Créditos",
+            generateBtn = "Generar",
+            exportBtn = "Exportar MP4"
+        )
+        StudioLanguage.FRENCH -> LocalizedLabels(
+            appTitle = "AI Studio",
+            navHome = "Accueil",
+            navProjects = "Projets",
+            navSchedule = "Planifier",
+            navDownloads = "Exports",
+            navSettings = "Paramètres",
+            textToVideoTitle = "Texte en Vidéo",
+            textToVideoDesc = "Vidéo scène par scène avec voix IA",
+            textToImageTitle = "Texte en Image",
+            textToImageDesc = "Art IA haute résolution et retouche",
+            videoEditorTitle = "Éditeur Vidéo IA",
+            videoEditorDesc = "Timeline multipiste, filtres et export 4K",
+            autoEditorTitle = "Éditeur Auto IA",
+            autoEditorDesc = "Montage complet en une instruction",
+            recentGenerations = "Créations Récentes",
+            myProjects = "Mes Projets",
+            downloadHistory = "Historique d'Exports",
+            creditsLabel = "Crédits",
+            generateBtn = "Générer",
+            exportBtn = "Exporter MP4"
+        )
+        StudioLanguage.JAPANESE -> LocalizedLabels(
+            appTitle = "AI Studio",
+            navHome = "ホーム",
+            navProjects = "プロジェクト",
+            navSchedule = "投稿予約",
+            navDownloads = "保存履歴",
+            navSettings = "設定",
+            textToVideoTitle = "テキストから動画",
+            textToVideoDesc = "シーン構成・AI音声付き動画生成",
+            textToImageTitle = "テキストから画像",
+            textToImageDesc = "高解像度AI画像生成＆編集",
+            videoEditorTitle = "AI動画エディター",
+            videoEditorDesc = "マルチトラック編集・字幕・4K書き出し",
+            autoEditorTitle = "AIオート編集",
+            autoEditorDesc = "指示ひとつで動画を自動仕上げ",
+            recentGenerations = "最近の生成",
+            myProjects = "マイプロジェクト",
+            downloadHistory = "ダウンロード履歴",
+            creditsLabel = "クレジット",
+            generateBtn = "生成する",
+            exportBtn = "MP4書き出し"
+        )
+        else -> LocalizedLabels(
+            appTitle = "AI Studio",
+            navHome = "Studio",
+            navProjects = "Projects",
+            navSchedule = "Schedule",
+            navDownloads = "Exports",
+            navSettings = "Settings",
+            textToVideoTitle = "Text to Video",
+            textToVideoDesc = "Scene-by-scene AI video, voiceover & SFX",
+            textToImageTitle = "Text to Image",
+            textToImageDesc = "High-res AI art generation & editing",
+            videoEditorTitle = "AI Video Editor",
+            videoEditorDesc = "Multi-track timeline, filters & 4K export",
+            autoEditorTitle = "AI Auto Editor",
+            autoEditorDesc = "One-prompt smart cut, captions & voice",
+            recentGenerations = "Recent Generations",
+            myProjects = "My Projects",
+            downloadHistory = "Download History",
+            creditsLabel = "Credits",
+            generateBtn = "Generate",
+            exportBtn = "Export MP4"
+        )
+    }
+}

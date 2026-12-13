@@ -1,0 +1,6 @@
+{
+  "name": "AI Studio",
+  "description": "All-in-one AI video generator, AI image creator, and multi-track video editing studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
